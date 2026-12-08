@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { site } from "@/lib/site";
+import { useLang } from "@/lib/i18n";
 import { treatments } from "@/lib/treatments";
 import { ease, Magnetic } from "./motion";
 
@@ -12,15 +13,11 @@ const HELLO = ["Hoş geldiniz", "Welcome", "Willkommen", "Добро пожал�
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const [i, setI] = useState(0);
+  const { t } = useLang();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const c1 = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const c2 = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % HELLO.length), 2200);
-    return () => clearInterval(t);
-  }, []);
 
   return (
     <section ref={ref} className="relative overflow-hidden pb-14 pt-28 lg:pt-32" aria-labelledby="hero-title">
@@ -29,39 +26,29 @@ export function Hero() {
         <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-[13px] font-bold text-ink/75 lift">
             <span className="rounded-full bg-violet px-3 py-1 text-white">{site.district} · {site.city}</span>
-            <span className="relative inline-block h-5 min-w-[150px] overflow-hidden">
-              <AnimatePresence mode="popLayout">
-                <motion.span key={i} initial={{ y: "100%", opacity: 0 }} animate={{ y: "0%", opacity: 1 }} exit={{ y: "-100%", opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute left-0 whitespace-nowrap">
-                  {HELLO[i]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
+            <span className="whitespace-nowrap">{t.hello}</span>
           </div>
           <h1 id="hero-title" className="mt-7 font-display text-[clamp(3rem,6.4vw,6.4rem)] font-bold leading-[0.95] tracking-[-0.045em]">
-            Size ait bir gülüş,{" "}
-            <span className="relative inline-block bg-gradient-to-r from-violet via-[#8a6cff] to-[#e0567a] bg-clip-text text-transparent">milimetrik</span> planla.
+            {t.heroTitle1}{" "}
+            <span className="relative inline-block bg-gradient-to-r from-violet via-[#8a6cff] to-[#e0567a] bg-clip-text text-transparent">{t.heroTitleAccent}</span> {t.heroTitle2}
           </h1>
           <p className="mt-7 max-w-lg text-[18px] leading-relaxed text-mute">
-            Gülüş tasarımı, lamina ve implant tedavilerini dijital olarak planlıyor, sonucu tedaviden önce birlikte deniyoruz. Konyaaltı&apos;nda, denize birkaç dakika mesafede.
+            {t.heroDesc}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Magnetic>
               <Link href="/iletisim#form" className="group inline-flex h-14 items-center gap-3 rounded-full bg-violet pl-7 pr-2 text-[15px] font-bold text-white transition-colors hover:bg-violet-deep">
-                Randevu al
+                {t.book}
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-violet transition-transform duration-500 group-hover:rotate-45">↗</span>
               </Link>
             </Magnetic>
             <Link href="/#gulus-studyosu" className="inline-flex h-14 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-bold text-ink ring-1 ring-ink/10 transition hover:ring-violet/40">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-lavender text-[11px] text-violet">✦</span>
-              Gülüşünü tasarla
+              {t.designSmile}
             </Link>
           </div>
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-3">
-            {[
-              { k: "Dijital", v: "planlama ve prova" },
-              { k: "4 dil", v: "hasta koordinasyonu" },
-              { k: "25 dk", v: "havalimanına" },
-            ].map((f) => (
+            {t.stats.map((f) => (
               <div key={f.k} className="rounded-2xl bg-white/80 p-4 ring-1 ring-ink/5">
                 <dt className="font-display text-[1.45rem] font-bold tracking-tight text-violet-deep">{f.k}</dt>
                 <dd className="mt-0.5 text-[12.5px] font-semibold text-mute">{f.v}</dd>

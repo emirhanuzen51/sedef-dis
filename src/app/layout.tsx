@@ -3,8 +3,10 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { treatments } from "@/lib/treatments";
-import { Footer, Header, QuickBook } from "@/components/chrome";
+import { Footer, Header } from "@/components/chrome";
+import { FloatingContact, LocationMap } from "@/components/contact-dock";
 import { SmoothScroll } from "@/components/motion";
+import { LangProvider } from "@/lib/i18n";
 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-bricolage", display: "swap" });
 const figtree = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-figtree", display: "swap" });
@@ -38,11 +40,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-violet focus:px-4 focus:py-2 focus:text-white">İçeriğe geç</a>
-        <SmoothScroll />
-        <Header />
-        <main id="icerik">{children}</main>
-        <Footer />
-        <QuickBook />
+        <LangProvider>
+          <SmoothScroll />
+          <Header />
+          <main id="icerik">{children}</main>
+          <LocationMap />
+          <Footer />
+          <FloatingContact />
+        </LangProvider>
       </body>
     </html>
   );

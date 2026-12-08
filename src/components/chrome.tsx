@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { disclaimer, nav, site, whatsappUrl } from "@/lib/site";
+import { LANGS as UI_LANGS, useLang } from "@/lib/i18n";
 import { treatments } from "@/lib/treatments";
 import { ease, Magnetic } from "./motion";
 
@@ -37,6 +38,7 @@ export function WaIcon({ className = "h-5 w-5" }: { className?: string }) {
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { lang, setLang, t } = useLang();
   const path = usePathname();
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 20);
@@ -57,16 +59,26 @@ export function Header() {
         <div className={`mx-auto flex h-[66px] max-w-[1320px] items-center justify-between rounded-full pl-4 pr-2 transition-all duration-500 sm:pl-5 ${scrolled || open ? "glass shadow-[0_10px_40px_-18px_rgba(20,19,43,0.25)] ring-1 ring-ink/5" : ""}`}>
           <Link href="/"><Logo /></Link>
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Ana menü">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="rounded-full px-3.5 py-2 text-[14px] font-semibold text-ink/70 transition-colors hover:bg-lavender hover:text-violet-deep">{n.label}</Link>
+            {nav.map((n, idx) => (
+              <Link key={n.href} href={n.href} className="rounded-full px-3.5 py-2 text-[14px] font-semibold text-ink/70 transition-colors hover:bg-lavender hover:text-violet-deep">{t.nav[idx] ?? n.label}</Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1 rounded-full bg-white/80 px-2 py-1.5 text-[11.5px] font-bold text-mute ring-1 ring-ink/5 xl:flex" title="Konuşulan diller">
-              {["TR", "EN", "DE", "RU"].map((l) => <span key={l} className="rounded-full px-1.5">{l}</span>)}
-            </span>
+            <div className="flex items-center gap-0.5 rounded-full bg-white/90 p-1 text-[11.5px] font-bold text-mute ring-1 ring-ink/10" role="group" aria-label="Dil seçimi">
+              {UI_LANGS.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`rounded-full px-2 py-1 transition-colors ${lang === l ? "bg-violet text-white shadow-sm" : "hover:text-violet-deep"}`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
             <Magnetic>
-              <Link href="/iletisim#form" className="hidden h-[50px] items-center rounded-full bg-violet px-6 text-[14px] font-bold text-white transition-colors hover:bg-violet-deep sm:inline-flex">Randevu al</Link>
+              <Link href="/iletisim#form" className="hidden h-[50px] items-center rounded-full bg-violet px-6 text-[14px] font-bold text-white transition-colors hover:bg-violet-deep sm:inline-flex">{t.book}</Link>
             </Magnetic>
             <button onClick={() => setOpen((v) => !v)} className="grid h-[50px] w-[50px] place-items-center rounded-full bg-white ring-1 ring-ink/10 lg:hidden" aria-label={open ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={open}>
               <span className="relative block h-3 w-4">
